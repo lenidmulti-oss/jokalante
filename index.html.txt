@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- === MÉTA DONNÉES ESSENTIELLES === -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JOKALANTE - Plateforme agricole intelligente au Sénégal. Connectez fermiers et revendeurs en temps réel.">
+  <meta name="theme-color" content="#059669">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <title>JOKALANTE | Plateforme Agricole Intelligente</title>
+  
+  <!-- === POLICES & ICONES === -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- === VERCEL / PWA === -->
+  <link rel="manifest" href="data:application/manifest+json,{
+    &quot;name&quot;:&quot;JOKALANTE&quot;,
+    &quot;short_name&quot;:&quot;JOKA&quot;,
+    &quot;start_url&quot;:&quot;.&quot;,
+    &quot;display&quot;:&quot;standalone&quot;,
+    &quot;background_color&quot;:&quot;#f0fdf4&quot;,
+    &quot;theme_color&quot;:&quot;#059669&quot;,
+    &quot;icons&quot;:[{&quot;src&quot;:&quot;data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='80' font-size='80'&gt;🌱&lt;/text&gt;&lt;/svg&gt;&quot;,&quot;sizes&quot;:&quot;192x192&quot;,&quot;type&quot;:&quot;image/svg+xml&quot;}]
+  }">
+  
+  <!-- === CSS === -->
+  <style>
+    :root{--primary:#059669;--primary-light:#10b981;--primary-dark:#047857;--primary-gradient:linear-gradient(135deg,#059669 0%,#10b981 100%);--demand:#3b82f6;--supply:#10b981;--admin:#7c3aed;--admin-gradient:linear-gradient(135deg,#7c3aed 0%,#6366f1 100%);--dark:#0f172a;--gray:#64748b;--gray-light:#94a3b8;--light:#f8fafc;--white:#ffffff;--error:#ef4444;--success:#22c55e;--warning:#f59e0b;--shadow-sm:0 1px 2px 0 rgba(0,0,0,0.05);--shadow-md:0 4px 6px -1px rgba(0,0,0,0.1);--shadow-lg:0 10px 15px -3px rgba(0,0,0,0.1);--shadow-xl:0 20px 25px -5px rgba(0,0,0,0.1);--radius:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:9999px;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+    *{margin:0;padding:0;box-sizing:border-box;outline:none}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#f0fdf4 0%,#f0f9ff 100%);color:var(--dark);line-height:1.5;font-size:14px}
+    a{text-decoration:none;color:inherit;transition:var(--transition)}
+    ul{list-style:none}
+    button{cursor:pointer;border:none;font-family:inherit}
+    img{max-width:100%;height:auto;display:block}
+    .container{max-width:1400px;margin:0 auto;padding:0 20px}
+    .hidden{display:none!important}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    h1{font-size:1.85rem;font-weight:700;line-height:1.2}
+    h2{font-size:1.4rem;font-weight:700;line-height:1.2}
+    h3{font-size:1.05rem;font-weight:600;line-height:1.3}
+    
+    /* NAVBAR */
+    .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);border-bottom:1px solid rgba(226,232,240,0.8);padding:0.65rem 0;transition:var(--transition);box-shadow:var(--shadow-sm)}
+    .nav-content{display:flex;justify-content:space-between;align-items:center}
+    .logo{font-size:1.2rem;font-weight:700;background:var(--primary-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:flex;align-items:center;gap:0.4rem;cursor:pointer}
+    .logo i{font-size:1.35rem;color:var(--primary);-webkit-text-fill-color:var(--primary)}
+    .nav-links{display:flex;gap:1.5rem}
+    .nav-link{font-size:0.85rem;font-weight:600;color:var(--gray);position:relative;cursor:pointer;padding:0.4rem 0;transition:var(--transition)}
+    .nav-link:hover,.nav-link.active{color:var(--primary)}
+    .nav-link.admin-link{color:var(--admin)}
+    .nav-link.admin-link:hover{color:var(--admin)}
+    .nav-link:focus-visible{border-radius:4px;outline:2px solid var(--primary)}
+    
+    /* BOUTONS */
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:0.55rem 1.1rem;border-radius:var(--radius-pill);font-weight:600;font-size:0.8rem;transition:var(--transition);gap:0.4rem;cursor:pointer;border:none}
+    .btn-primary{background:var(--primary-gradient);color:var(--white);box-shadow:0 4px 14px 0 rgba(5,150,105,0.35)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(5,150,105,0.25)}
+    .btn-admin{background:var(--admin-gradient);color:var(--white);box-shadow:0 4px 14px 0 rgba(124,58,237,0.35)}
+    .btn-admin:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(124,58,237,0.25)}
+    .btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,0.35);color:var(--white)}
+    .btn-outline:hover{background:var(--white);color:var(--primary);transform:translateY(-2px)}
+    .btn-ghost{background:transparent;color:var(--gray);font-weight:600}
+    .btn-ghost:hover{color:var(--primary);background:rgba(5,150,105,0.08)}
+    .btn-sm{padding:0.4rem 0.8rem;font-size:0.75rem}
+    .btn-lg{padding:0.75rem 1.5rem;font-size:0.85rem}
+    .btn:disabled{opacity:0.6;cursor:not-allowed;transform:none!important}
+    .btn-warning{background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%);color:var(--white)}
+    .btn-warning:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(245,158,11,0.25)}
+    
+    /* PAGE SECTIONS */
+    .page-section{min-height:100vh;padding-top:65px;animation:fadeIn 0.5s ease-out}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+    
+    /* HERO */
+    .hero{background:linear-gradient(135deg,#059669 0%,#0d9488 50%,#0ea5e9 100%);color:var(--white);padding:2rem 0 1.5rem;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-50%;right:-10%;width:700px;height:700px;background:radial-gradient(circle,rgba(255,255,255,0.12) 0%,rgba(255,255,255,0) 70%);border-radius:50%}
+    .hero-content{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+    .badge{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(255,255,255,0.18);padding:0.35rem 0.9rem;border-radius:var(--radius-pill);font-size:0.7rem;font-weight:600;margin-bottom:0.8rem;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.25)}
+    .hero h1{font-size:1.85rem;font-weight:700;margin-bottom:0.6rem;letter-spacing:-0.5px;white-space:nowrap}
+    .hero p{font-size:0.9rem;color:rgba(255,255,255,0.92);margin-bottom:1rem;max-width:550px;margin-left:auto;margin-right:auto}
+    .hero-actions{display:flex;gap:0.55rem;justify-content:center;flex-wrap:wrap}
+    
+    /* CATALOGUE */
+    .catalog-section{padding:1rem 0}
+    .catalog-header{text-align:center;margin-bottom:0.75rem}
+    .catalog-header h2{font-size:1.35rem;font-weight:700;color:var(--dark);margin-bottom:0.2rem}
+    .catalog-header p{color:var(--gray);font-size:0.8rem}
+    .catalog-filter-tabs{display:flex;gap:0.45rem;margin-bottom:0.75rem;flex-wrap:wrap;justify-content:center}
+    .catalog-filter-tab{padding:0.45rem 0.9rem;border-radius:var(--radius-pill);font-weight:600;font-size:0.75rem;cursor:pointer;border:1.5px solid #e2e8f0;background:var(--white);transition:var(--transition)}
+    .catalog-filter-tab.active{background:var(--primary);color:var(--white);border-color:var(--primary)}
+    .catalog-filter-tab.supply.active{background:var(--supply);border-color:var(--supply)}
+    .catalog-filter-tab.demand.active{background:var(--demand);border-color:var(--demand)}
+    .catalog-filter-tab:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+    .catalog-filters-card{padding:0.75rem;margin-bottom:0.9rem;background:var(--white);border-radius:var(--radius-xl);box-shadow:var(--shadow-md);border:1px solid rgba(226,232,240,0.7)}
+    .catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem;padding:0.55rem 0}
+    .catalog-card{background:var(--white);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-md);transition:var(--transition);cursor:pointer;border:1px solid rgba(226,232,240,0.7)}
+    .catalog-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-xl)}
+    .catalog-card.supply{border-top:3px solid var(--supply)}
+    .catalog-card.demand{border-top:3px solid var(--demand)}
+    .catalog-img{height:145px;background:linear-gradient(135deg,#d1fae5 0%,#a7f3d0 100%);display:flex;align-items:center;justify-content:center;font-size:3.25rem;position:relative;overflow:hidden}
+    .catalog-img::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,transparent 0%,rgba(0,0,0,0.08) 100%)}
+    .catalog-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+    .catalog-card:hover .catalog-img img{transform:scale(1.04)}
+    .catalog-type-badge{position:absolute;top:0.65rem;left:0.65rem;padding:0.3rem 0.65rem;border-radius:var(--radius-pill);font-weight:700;font-size:0.6rem;text-transform:uppercase;z-index:1}
+    .catalog-type-badge.supply{background:var(--supply);color:white}
+    .catalog-type-badge.demand{background:var(--demand);color:white}
+    .catalog-offers-count{position:absolute;top:0.65rem;right:0.65rem;background:var(--white);color:var(--primary);padding:0.3rem 0.65rem;border-radius:var(--radius-pill);font-weight:700;font-size:0.65rem;box-shadow:var(--shadow-md);z-index:1}
+    .catalog-body{padding:1rem}
+    .catalog-title{font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:0.3rem}
+    .catalog-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:0.5rem;margin:0.5rem 0}
+    .catalog-stat{text-align:center;padding:0.55rem;background:var(--light);border-radius:var(--radius)}
+    .catalog-stat-value{font-size:0.95rem;font-weight:700;color:var(--primary);display:block}
+    .catalog-stat-label{font-size:0.55rem;color:var(--gray);text-transform:uppercase;font-weight:700;letter-spacing:0.3px}
+    .catalog-price-range{display:flex;justify-content:space-between;align-items:center;padding:0.65rem;background:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 100%);border-radius:var(--radius);margin:0.65rem 0;border:1px solid rgba(5,150,105,0.08)}
+    .catalog-price-range.demand{background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%);border:1px solid rgba(59,130,246,0.08)}
+    .catalog-price-label{font-size:0.6rem;color:var(--primary-dark);font-weight:700;text-transform:uppercase;letter-spacing:0.3px}
+    .catalog-price-value{font-size:1rem;font-weight:700;color:var(--primary)}
+    .catalog-footer{display:flex;justify-content:space-between;align-items:center;margin-top:0.45rem;padding-top:0.45rem;border-top:1px solid #e2e8f0}
+    .catalog-region{font-size:0.65rem;color:var(--gray)}
+    .catalog-action{font-size:0.65rem;color:var(--primary);font-weight:600}
+    
+    /* ABOUT PAGE */
+    .about-section{padding:2rem 0}
+    .about-hero{background:linear-gradient(135deg,#059669 0%,#0d9488 50%,#0ea5e9 100%);color:var(--white);padding:3rem 0;text-align:center;border-radius:var(--radius-xl);margin-bottom:2rem}
+    .about-hero h1{font-size:2.2rem;margin-bottom:0.5rem}
+    .about-hero p{font-size:1rem;opacity:0.95;max-width:600px;margin:0 auto}
+    .about-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-bottom:2rem}
+    .about-card{background:var(--white);border-radius:var(--radius-xl);padding:1.5rem;box-shadow:var(--shadow-md);border:1px solid rgba(226,232,240,0.7)}
+    .about-card h3{font-size:1.15rem;color:var(--primary);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem}
+    .about-card p{color:var(--gray);font-size:0.9rem;line-height:1.6}
+    .about-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+    .about-stat-item{background:var(--white);border-radius:var(--radius-xl);padding:1.25rem;text-align:center;box-shadow:var(--shadow-md);border:1px solid rgba(226,232,240,0.7)}
+    .about-stat-number{font-size:2.5rem;font-weight:700;color:var(--primary);display:block;margin-bottom:0.25rem}
+    .about-stat-label{font-size:0.8rem;color:var(--gray);font-weight:600}
+    .about-team{background:var(--white);border-radius:var(--radius-xl);padding:2rem;box-shadow:var(--shadow-md);border:1px solid rgba(226,232,240,0.7);margin-bottom:2rem}
+    .about-team h3{font-size:1.3rem;color:var(--dark);margin-bottom:1.5rem;text-align:center}
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+    .team-member{text-align:center;padding:1.25rem;background:var(--light);border-radius:var(--radius-lg)}
+    .team-avatar{width:80px;height:80px;background:var(--primary-gradient);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--white);margin:0 auto 0.75rem;font-weight:700}
+    .team-name{font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:0.25rem}
+    .team-role{font-size:0.8rem;color:var(--primary);font-weight:600}
+    .about-contact{background:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 100%);border-radius:var(--radius-xl);padding:2rem;text-align:center;border:1px solid rgba(5,150,105,0.15)}
+    .about-contact h3{font-size:1.3rem;color:var(--dark);margin-bottom:1rem}
+    .about-contact p{color:var(--gray);margin-bottom:1.25rem}
+    .contact-info{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+    .contact-item{display:flex;align-items:center;gap:0.5rem;background:var(--white);padding:0.65rem 1rem;border-radius:var(--radius-pill);font-size:0.85rem;color:var(--dark);box-shadow:var(--shadow-sm)}
+    .contact-item i{color:var(--primary)}
+    
+    /* INPUTS */
+    .input-group{position:relative;margin-bottom:0.8rem}
+    .input-group label{display:block;margin-bottom:0.3rem;font-size:0.75rem;font-weight:600;color:var(--dark)}
+    .form-control{width:100%;padding:0.65rem 0.8rem;border:1.5px solid #e2e8f0;border-radius:var(--radius);font-size:0.8rem;transition:var(--transition);background:var(--white);font-family:inherit}
+    .form-control:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(5,150,105,0.15)}
+    select.form-control{cursor:pointer}
+    input[type="file"].form-control{padding:0.5rem}
+    .form-error{color:var(--error);font-size:0.7rem;margin-top:0.25rem;display:none}
+    .input-group.invalid .form-error{display:block}
+    
+    /* FILTERS GRID */
+    .filters-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0.75rem}
+    
+    /* CARD */
+    .card{background:var(--white);border-radius:var(--radius-xl);box-shadow:var(--shadow-md);border:1px solid rgba(226,232,240,0.7);overflow:hidden;transition:var(--transition)}
+    
+    /* MODALS */
+    .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,0.55);backdrop-filter:blur(6px);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all 0.3s ease}
+    .modal-overlay.active{opacity:1;visibility:visible}
+    .modal{background:var(--white);border-radius:var(--radius-xl);width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-xl);animation:slideUp 0.35s cubic-bezier(0.16,1,0.3,1)}
+    @keyframes slideUp{from{transform:translateY(35px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .modal-header{padding:1rem 1.5rem;border-bottom:1.5px solid var(--light);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--white);z-index:10}
+    .modal-header h3{font-size:1rem;font-weight:700;color:var(--dark);display:flex;align-items:center;gap:0.5rem}
+    .modal-body{padding:1.5rem}
+    .modal-close{background:none;border:none;font-size:1.25rem;color:var(--gray);cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius);transition:var(--transition)}
+    .modal-close:hover{background:var(--light);color:var(--dark)}
+    .modal-close:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+    
+    /* ALERTS */
+    .alert{padding:0.7rem 1.1rem;border-radius:var(--radius);margin-bottom:0.7rem;display:flex;align-items:center;gap:0.55rem;position:fixed;top:85px;right:20px;z-index:3000;font-size:0.75rem;font-weight:600;box-shadow:var(--shadow-lg);animation:slideIn 0.3s ease;role:alert}
+    @keyframes slideIn{from{transform:translateX(380px);opacity:0}to{transform:translateX(0);opacity:1}}
+    .alert-success{background:linear-gradient(135deg,#dcfce7 0%,#bbf7d0 100%);color:#166534;border:1px solid #86efac}
+    .alert-error{background:linear-gradient(135deg,#fee2e2 0%,#fecaca 100%);color:#991b1b;border:1px solid #fca5a5}
+    .alert-admin{background:linear-gradient(135deg,#ede9fe 0%,#ddd6fe 100%);color:#5b21b6;border:1px solid #c4b5fd}
+    .alert-warning{background:linear-gradient(135deg,#fef3c7 0%,#fde68a 100%);color:#92400e;border:1px solid #fcd34d}
+    
+    /* DASHBOARD */
+    .dashboard-layout{display:grid;grid-template-columns:240px 1fr;gap:1rem;padding:1rem;max-width:1450px;margin:0 auto}
+    .sidebar{background:var(--white);border-radius:var(--radius-xl);padding:1rem;height:fit-content;box-shadow:var(--shadow-md);position:sticky;top:75px;border:1px solid rgba(226,232,240,0.7)}
+    .sidebar-profile{text-align:center;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1.5px solid var(--light)}
+    .avatar{width:60px;height:60px;background:var(--primary-gradient);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 0.65rem;font-weight:700;box-shadow:var(--shadow-lg)}
+    .avatar.admin{background:var(--admin-gradient)}
+    .main-content{display:flex;flex-direction:column;gap:1rem}
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0.7rem}
+    .stat-box{background:var(--white);padding:1rem;border-radius:var(--radius-xl);box-shadow:var(--shadow-md);transition:var(--transition);border:1px solid rgba(226,232,240,0.7)}
+    .stat-box:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+    .stat-value{font-size:1.5rem;font-weight:700;color:var(--dark);margin:0.3rem 0}
+    .stat-label{color:var(--gray);font-size:0.65rem;font-weight:600;display:flex;align-items:center;gap:0.3rem}
+    
+    /* ADMIN DASHBOARD */
+    .admin-dashboard{background:linear-gradient(135deg,#f5f3ff 0%,#ede9fe 100%)}
+    .admin-header{background:var(--admin-gradient);color:var(--white);padding:2rem;border-radius:var(--radius-xl);margin-bottom:1.5rem}
+    .admin-header h1{font-size:1.75rem;margin-bottom:0.5rem}
+    .admin-header p{opacity:0.9;font-size:0.9rem}
+    .admin-stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem}
+    .admin-stat-card{background:var(--white);padding:1.25rem;border-radius:var(--radius-xl);box-shadow:var(--shadow-md);border-left:4px solid var(--admin)}
+    .admin-stat-card.supply{border-left-color:var(--supply)}
+    .admin-stat-card.demand{border-left-color:var(--demand)}
+    .admin-stat-card.users{border-left-color:var(--primary)}
+    .admin-stat-value{font-size:2rem;font-weight:700;color:var(--dark)}
+    .admin-stat-label{font-size:0.75rem;color:var(--gray);font-weight:600;margin-top:0.25rem}
+    .admin-section{background:var(--white);border-radius:var(--radius-xl);padding:1.5rem;margin-bottom:1rem;box-shadow:var(--shadow-md);border:1px solid rgba(226,232,240,0.7)}
+    .admin-section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1.5px solid var(--light)}
+    .admin-section-title{font-size:1.1rem;font-weight:700;color:var(--dark);display:flex;align-items:center;gap:0.5rem}
+    .admin-table{width:100%;border-collapse:collapse}
+    .admin-table th,.admin-table td{padding:0.75rem;text-align:left;border-bottom:1px solid #e2e8f0}
+    .admin-table th{background:var(--light);font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--gray);letter-spacing:0.3px}
+    .admin-table td{font-size:0.8rem}
+    .admin-table tr:hover{background:rgba(124,58,237,0.05)}
+    .admin-actions{display:flex;gap:0.3rem}
+    .btn-admin-sm{padding:0.25rem 0.5rem;font-size:0.65rem;border-radius:var(--radius-pill)}
+    .admin-img-preview{width:50px;height:50px;object-fit:cover;border-radius:var(--radius)}
+    
+    /* TABS */
+    .tabs{display:flex;gap:0.3rem;margin-bottom:1rem;background:var(--light);padding:0.3rem;border-radius:var(--radius-lg)}
+    .tab{padding:0.55rem 1rem;border-radius:var(--radius);font-weight:600;cursor:pointer;transition:var(--transition);color:var(--gray);font-size:0.75rem;flex:1;text-align:center}
+    .tab.active{background:var(--white);color:var(--primary);box-shadow:var(--shadow-sm)}
+    
+    /* OFFER & DEMAND CARDS */
+    .offer-card,.demand-card{background:var(--white);border-radius:var(--radius-xl);padding:1rem;margin-bottom:0.7rem;border:2px solid transparent;transition:var(--transition);box-shadow:var(--shadow-sm)}
+    .offer-card{border-left:3px solid var(--supply)}
+    .demand-card{border-left:3px solid var(--demand)}
+    .offer-card:hover,.demand-card:hover{box-shadow:var(--shadow-lg);transform:translateX(3px)}
+    .offer-card.unavailable,.demand-card.unavailable{opacity:0.55;border-left-color:var(--gray-light)}
+    .card-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:0.65rem;flex-wrap:wrap;gap:0.5rem}
+    .product-badge{display:inline-flex;align-items:center;gap:0.3rem;padding:0.3rem 0.65rem;border-radius:var(--radius-pill);font-weight:600;font-size:0.65rem}
+    .badge-supply{background:linear-gradient(135deg,#d1fae5 0%,#a7f3d0 100%);color:var(--supply)}
+    .badge-demand{background:linear-gradient(135deg,#dbeafe 0%,#bfdbfe 100%);color:var(--demand)}
+    .product-name-large{font-size:1.3rem;font-weight:700;color:var(--dark);margin-bottom:0.65rem}
+    .card-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;margin:0.8rem 0}
+    .meta-item{background:var(--light);padding:0.65rem;border-radius:var(--radius)}
+    .meta-label{font-size:0.55rem;color:var(--gray);text-transform:uppercase;font-weight:700;letter-spacing:0.3px;margin-bottom:0.1rem}
+    .meta-value{font-size:0.9rem;font-weight:700;color:var(--dark)}
+    .card-actions{display:flex;gap:0.3rem;margin-top:0.9rem;padding-top:0.9rem;border-top:1.5px solid var(--light);flex-wrap:wrap}
+    .status-badge{padding:0.2rem 0.55rem;border-radius:var(--radius-pill);font-size:0.6rem;font-weight:700}
+    .status-available{background:linear-gradient(135deg,#dcfce7 0%,#bbf7d0 100%);color:#166534}
+    .status-unavailable{background:linear-gradient(135deg,#fee2e2 0%,#fecaca 100%);color:#991b1b}
+    .region-badge{background:var(--light);color:var(--gray);padding:0.2rem 0.55rem;border-radius:var(--radius-pill);font-size:0.6rem;font-weight:600;display:inline-flex;align-items:center;gap:0.2rem}
+    .owner-badge{background:var(--primary-gradient);color:white;padding:0.2rem 0.55rem;border-radius:var(--radius-pill);font-size:0.55rem;font-weight:700}
+    .action-buttons{display:flex;gap:0.25rem;margin-left:auto}
+    .btn-edit{background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 100%);color:white;padding:0.35rem 0.65rem;border-radius:var(--radius-pill);font-size:0.65rem;font-weight:600}
+    .btn-delete{background:linear-gradient(135deg,#ef4444 0%,#dc2626 100%);color:white;padding:0.35rem 0.65rem;border-radius:var(--radius-pill);font-size:0.65rem;font-weight:600}
+    .btn-add-contact{background:transparent;border:1.5px solid var(--primary);color:var(--primary);padding:0.35rem 0.65rem;border-radius:var(--radius-pill);font-size:0.65rem;font-weight:600;transition:var(--transition)}
+    .btn-add-contact:hover{background:var(--primary);color:var(--white);transform:translateY(-2px)}
+    .btn-add-contact.added{background:var(--success);border-color:var(--success);color:var(--white)}
+    
+    /* NEEDS FILTER BAR */
+    .needs-filter-bar{background:linear-gradient(135deg,#fef3c7 0%,#fde68a 100%);border:1.5px solid #f59e0b;border-radius:var(--radius-xl);padding:0.9rem;margin-bottom:1rem}
+    .needs-filter-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.5rem}
+    .needs-filter-title{display:flex;align-items:center;gap:0.45rem;font-size:0.85rem;font-weight:700;color:#92400e}
+    .active-needs-tags{display:flex;flex-wrap:wrap;gap:0.3rem;align-items:center}
+    .active-need-tag{background:var(--white);color:#d97706;padding:0.3rem 0.65rem;border-radius:var(--radius-pill);font-size:0.65rem;font-weight:600;border:1.5px solid #f59e0b;display:flex;align-items:center;gap:0.3rem}
+    .active-need-tag button{background:none;border:none;color:#d97706;cursor:pointer;font-size:0.8rem;padding:0;width:14px;height:14px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+    
+    /* HISTORY */
+    .history-section{background:var(--white);border-radius:var(--radius-xl);padding:1.5rem;margin-bottom:1rem;box-shadow:var(--shadow-md);border:1px solid rgba(226,232,240,0.7)}
+    .history-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:0.85rem;border-bottom:1.5px solid var(--light);flex-wrap:wrap;gap:0.65rem}
+    .history-title{font-size:1.1rem;font-weight:700;color:var(--dark);display:flex;align-items:center;gap:0.45rem}
+    .history-tabs{display:flex;gap:0.3rem;background:var(--light);padding:0.2rem;border-radius:var(--radius-pill)}
+    .history-tab{padding:0.45rem 0.9rem;border-radius:var(--radius-pill);font-size:0.7rem;font-weight:600;cursor:pointer;transition:var(--transition);background:transparent;color:var(--gray)}
+    .history-tab.active{background:var(--white);color:var(--primary);box-shadow:var(--shadow-sm)}
+    
+    /* CONTACTS */
+    .contacts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0.95rem}
+    .contact-card{background:var(--white);border-radius:var(--radius-xl);padding:1rem;border:1.5px solid rgba(226,232,240,0.7);transition:var(--transition)}
+    .contact-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);border-color:var(--primary)}
+    .contact-header{display:flex;align-items:center;gap:0.65rem;margin-bottom:0.65rem}
+    .contact-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:700;color:var(--white);background:var(--primary-gradient)}
+    .contact-avatar.reseller{background:linear-gradient(135deg,#3b82f6 0%,#0ea5e9 100%)}
+    .contact-info{flex:1}
+    .contact-name{font-size:0.9rem;font-weight:700;color:var(--dark);margin-bottom:0.1rem}
+    .contact-type{display:inline-flex;padding:0.2rem 0.55rem;border-radius:var(--radius-pill);font-size:0.6rem;font-weight:600}
+    .contact-type.producer{background:linear-gradient(135deg,#d1fae5 0%,#a7f3d0 100%);color:var(--supply)}
+    .contact-type.reseller{background:linear-gradient(135deg,#dbeafe 0%,#bfdbfe 100%);color:var(--demand)}
+    .contact-type.admin{background:var(--admin-gradient);color:white}
+    
+    /* ADVANCED FILTERS */
+    .advanced-filters{background:var(--white);border-radius:var(--radius-xl);padding:1rem;margin-bottom:1rem;box-shadow:var(--shadow-md);border:1px solid rgba(226,232,240,0.7)}
+    .filters-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.65rem}
+    .filters-title{font-size:0.9rem;font-weight:700;color:var(--dark);display:flex;align-items:center;gap:0.45rem}
+    .active-filters{display:flex;flex-wrap:wrap;gap:0.3rem;margin-top:0.65rem;padding-top:0.65rem;border-top:1.5px solid var(--light)}
+    .active-filter-tag{background:linear-gradient(135deg,#d1fae5 0%,#a7f3d0 100%);color:var(--primary);padding:0.3rem 0.65rem;border-radius:var(--radius-pill);font-size:0.65rem;font-weight:600;display:flex;align-items:center;gap:0.3rem}
+    .active-filter-tag button{background:none;border:none;color:var(--primary);cursor:pointer;font-size:0.8rem;padding:0;width:14px;height:14px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+    
+    /* PASSWORD */
+    .password-strength{height:4px;border-radius:2px;margin-top:0.5rem;background:#e2e8f0;overflow:hidden}
+    .password-strength-bar{height:100%;width:0%;transition:width 0.3s}
+    .password-strength-bar.weak{width:33%;background:var(--error)}
+    .password-strength-bar.medium{width:66%;background:var(--warning)}
+    .password-strength-bar.strong{width:100%;background:var(--success)}
+    .password-hints{font-size:0.7rem;color:var(--gray);margin-top:0.5rem}
+    .forgot-link{color:var(--primary);font-size:0.75rem;cursor:pointer;text-decoration:underline;margin-top:0.5rem;display:inline-block}
+    .forgot-link:hover{color:var(--primary-dark)}
+    
+    /* UTILS */
+    .flex{display:flex}.flex-wrap{flex-wrap:wrap}.gap-2{gap:0.5rem}.items-center{align-items:center}.text-center{text-align:center}
+    .text-supply{color:var(--supply)}.text-demand{color:var(--demand)}.text-warning{color:var(--warning)}
+    .grid{display:grid}.grid-2{grid-template-columns:repeat(2,1fr);gap:0.75rem}.grid-3{grid-template-columns:repeat(3,1fr);gap:0.55rem}
+    
+    /* RESPONSIVE */
+    @media(max-width:1024px){.dashboard-layout{grid-template-columns:1fr}.sidebar{display:none}.stats-row{grid-template-columns:repeat(2,1fr)}.admin-stats-row{grid-template-columns:repeat(2,1fr)}.admin-table{font-size:0.7rem}.about-content{grid-template-columns:1fr}.about-stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:768px){.nav-links{display:none}.stats-row{grid-template-columns:1fr}.card-meta{grid-template-columns:1fr}.filters-grid{grid-template-columns:1fr}.catalog-stats{grid-template-columns:1fr}.hero h1{font-size:1.3rem;white-space:normal}.hero{padding:1.5rem 0 1.25rem}.catalog-grid{grid-template-columns:1fr}.about-hero h1{font-size:1.75rem}.about-stats{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr}.grid-2,.grid-3{grid-template-columns:1fr}}
+    @media print{.navbar,.btn,.modal-overlay{display:none!important}.page-section{padding-top:0;min-height:auto}}
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Navigation principale">
+<div class="container nav-content">
+<a href="#" class="logo" onclick="navigateTo('home');return false;" aria-label="JOKALANTE Accueil">
+<i class="fas fa-leaf" aria-hidden="true"></i> JOKA<span style="color:var(--primary);-webkit-text-fill-color:var(--primary)">LANTE</span>
+</a>
+<ul class="nav-links" id="public-nav" role="menubar">
+<li role="none"><a class="nav-link" role="menuitem" tabindex="0" onclick="navigateTo('home')">Accueil</a></li>
+<li role="none"><a class="nav-link" role="menuitem" tabindex="0" onclick="navigateTo('about')">À Propos</a></li>
+</ul>
+<ul class="nav-links hidden" id="admin-nav" role="menubar">
+<li role="none"><a class="nav-link admin-link" role="menuitem" tabindex="0" onclick="navigateTo('admin')"><i class="fas fa-shield-alt" aria-hidden="true"></i> Administration</a></li>
+</ul>
+<div class="flex gap-2" id="public-actions">
+<button class="btn btn-ghost" onclick="navigateTo('login')" aria-label="Se connecter">Connexion</button>
+<button class="btn btn-primary" onclick="navigateTo('register')" aria-label="Créer un compte">S'inscrire</button>
+</div>
+<div class="flex gap-2 hidden" id="user-actions">
+<span class="flex items-center gap-2" style="font-weight:600;color:var(--primary)" aria-live="polite">
+<i class="fas fa-user-circle" aria-hidden="true"></i> <span id="nav-username">User</span>
+</span>
+<button class="btn btn-ghost" onclick="openModal('password-change-modal')" aria-label="Modifier mot de passe"><i class="fas fa-key"></i></button>
+<button class="btn btn-ghost" style="color:var(--error)" onclick="logout()" aria-label="Se déconnecter"><i class="fas fa-sign-out-alt"></i></button>
+</div>
+</div>
+</nav>
+
+<!-- PAGE: ACCUEIL + CATALOGUE -->
+<section id="home" class="page-section" aria-labelledby="home-title">
+<div class="hero">
+<div class="container hero-content">
+<span class="badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Plateforme N°1 de mise en relation agricole</span>
+<h1 id="home-title">Disponibilités & Besoins Connectés en Temps Réel</h1>
+<p>Fermiers Producteurs : Déclarez vos produits. Revendeurs : Exprimez vos besoins.</p>
+<div class="hero-actions">
+<button class="btn btn-primary btn-lg" onclick="navigateTo('register');selectType('fermier')" aria-label="S'inscrire comme fermier"><i class="fas fa-tractor" aria-hidden="true"></i> Fermier Producteur</button>
+<button class="btn btn-outline btn-lg" onclick="navigateTo('register');selectType('revendeur')" aria-label="S'inscrire comme revendeur"><i class="fas fa-store" aria-hidden="true"></i> Revendeur</button>
+</div>
+</div>
+</div>
+<div class="catalog-section">
+<div class="container">
+<div class="catalog-header">
+<h2><i class="fas fa-store" aria-hidden="true"></i> Catalogue du Marché</h2>
+<p>Offres et besoins du marché agricole</p>
+</div>
+<div class="catalog-filter-tabs" role="tablist" aria-label="Filtrer le catalogue">
+<button class="catalog-filter-tab active" data-type="all" role="tab" aria-selected="true" onclick="filterCatalogType('all')">Tout</button>
+<button class="catalog-filter-tab supply" data-type="supply" role="tab" aria-selected="false" onclick="filterCatalogType('supply')"><i class="fas fa-box-open" aria-hidden="true"></i> Disponibilités</button>
+<button class="catalog-filter-tab demand" data-type="demand" role="tab" aria-selected="false" onclick="filterCatalogType('demand')"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Besoins</button>
+</div>
+<div class="card catalog-filters-card">
+<div class="filters-grid">
+<div class="input-group" style="margin-bottom:0">
+<label for="catalog-search"><i class="fas fa-search" aria-hidden="true"></i> Rechercher</label>
+<input type="search" id="catalog-search" class="form-control" placeholder="Nom du produit..." oninput="filterCatalog()">
+</div>
+<div class="input-group" style="margin-bottom:0">
+<label for="catalog-region"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Région</label>
+<select id="catalog-region" class="form-control" onchange="filterCatalog()"><option value="">Toutes les régions</option></select>
+</div>
+<div class="input-group" style="margin-bottom:0">
+<label for="catalog-price"><i class="fas fa-tag" aria-hidden="true"></i> Prix Max</label>
+<input type="number" id="catalog-price" class="form-control" placeholder="Illimité" onchange="filterCatalog()">
+</div>
+</div>
+</div>
+<div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<!-- PAGE: À PROPOS -->
+<section id="about" class="page-section hidden" aria-labelledby="about-title">
+<div class="container about-section">
+<div class="about-hero">
+<h1 id="about-title"><i class="fas fa-seedling" aria-hidden="true"></i> À Propos de JOKALANTE</h1>
+<p>La plateforme qui transforme l'agriculture sénégalaise en connectant producteurs et revendeurs</p>
+</div>
+<div class="about-content">
+<div class="about-card"><h3><i class="fas fa-bullseye" aria-hidden="true"></i> Notre Mission</h3><p>Faciliter la mise en relation entre fermiers producteurs et revendeurs au Sénégal. Nous croyons que chaque producteur mérite un accès équitable au marché et que chaque revendeur doit pouvoir sourcer des produits frais et de qualité.</p></div>
+<div class="about-card"><h3><i class="fas fa-eye" aria-hidden="true"></i> Notre Vision</h3><p>Devenir la plateforme de référence pour le commerce agricole en Afrique de l'Ouest, en réduisant les intermédiaires et en augmentant les revenus des producteurs locaux tout en garantissant la fraîcheur des produits.</p></div>
+<div class="about-card"><h3><i class="fas fa-heart" aria-hidden="true"></i> Nos Valeurs</h3><p><strong>Transparence :</strong> Prix clairs et négociation directe<br><strong>Qualité :</strong> Produits frais et contrôlés<br><strong>Communauté :</strong> Soutien aux agriculteurs locaux<br><strong>Innovation :</strong> Technologie au service de l'agriculture</p></div>
+<div class="about-card"><h3><i class="fas fa-users" aria-hidden="true"></i> Pour Qui ?</h3><p><strong>Fermiers :</strong> Vendez vos produits directement<br><strong>Revendeurs :</strong> Trouvez des produits frais localement<br><strong>Coopératives :</strong> Gérez vos membres facilement<br><strong>Consommateurs :</strong> Accédez à des produits de qualité</p></div>
+</div>
+<div class="about-stats">
+<div class="about-stat-item"><span class="about-stat-number">8</span><span class="about-stat-label">Régions Couvertes</span></div>
+<div class="about-stat-item"><span class="about-stat-number">16+</span><span class="about-stat-label">Produits Disponibles</span></div>
+<div class="about-stat-item"><span class="about-stat-number">100%</span><span class="about-stat-label">Produits Locaux</span></div>
+<div class="about-stat-item"><span class="about-stat-number">24/7</span><span class="about-stat-label">Plateforme Active</span></div>
+</div>
+<div class="about-team">
+<h3><i class="fas fa-users" aria-hidden="true"></i> Notre Équipe</h3>
+<div class="team-grid">
+<div class="team-member"><div class="team-avatar">J</div><div class="team-name">Équipe JOKALANTE</div><div class="team-role">Développement & Innovation</div></div>
+<div class="team-member"><div class="team-avatar">A</div><div class="team-name">Partenaires Agricoles</div><div class="team-role">Réseau de Fermiers</div></div>
+<div class="team-member"><div class="team-avatar">S</div><div class="team-name">Support Client</div><div class="team-role">Assistance & Formation</div></div>
+</div>
+</div>
+<div class="about-contact">
+<h3><i class="fas fa-envelope" aria-hidden="true"></i> Contactez-Nous</h3>
+<p>Une question ? Un partenariat ? Notre équipe est là pour vous aider.</p>
+<div class="contact-info">
+<div class="contact-item"><i class="fas fa-envelope" aria-hidden="true"></i> contact@jokalante.sn</div>
+<div class="contact-item"><i class="fas fa-phone" aria-hidden="true"></i> +221 XX XXX XX XX</div>
+<div class="contact-item"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Dakar, Sénégal</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PAGE: ADMIN DASHBOARD -->
+<section id="admin" class="page-section hidden admin-dashboard" aria-labelledby="admin-title">
+<div class="container">
+<div class="admin-header">
+<h1 id="admin-title"><i class="fas fa-shield-alt" aria-hidden="true"></i> Tableau de Bord Administrateur</h1>
+<p>Gestion complète de la plateforme JOKALANTE</p>
+</div>
+<div class="admin-stats-row">
+<div class="admin-stat-card"><div class="admin-stat-value" id="admin-total-users">0</div><div class="admin-stat-label"><i class="fas fa-users" aria-hidden="true"></i> Utilisateurs</div></div>
+<div class="admin-stat-card supply"><div class="admin-stat-value" id="admin-total-supplies">0</div><div class="admin-stat-label"><i class="fas fa-box-open" aria-hidden="true"></i> Disponibilités</div></div>
+<div class="admin-stat-card demand"><div class="admin-stat-value" id="admin-total-demands">0</div><div class="admin-stat-label"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Besoins</div></div>
+<div class="admin-stat-card users"><div class="admin-stat-value" id="admin-total-contacts">0</div><div class="admin-stat-label"><i class="fas fa-address-book" aria-hidden="true"></i> Contacts</div></div>
+</div>
+<div class="admin-section">
+<div class="admin-section-header">
+<h3 class="admin-section-title"><i class="fas fa-users" aria-hidden="true"></i> Gestion des Utilisateurs</h3>
+<button class="btn btn-admin btn-sm" onclick="openModal('add-user-modal')"><i class="fas fa-plus" aria-hidden="true"></i> Ajouter</button>
+</div>
+<div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Nom</th><th>Email</th><th>Type</th><th>Ville</th><th>Téléphone</th><th>Actions</th></tr></thead><tbody id="admin-users-table"></tbody></table></div>
+</div>
+<div class="admin-section">
+<div class="admin-section-header"><h3 class="admin-section-title"><i class="fas fa-box-open" aria-hidden="true"></i> Toutes les Disponibilités</h3></div>
+<div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Photo</th><th>Produit</th><th>Quantité</th><th>Prix</th><th>Région</th><th>Producteur</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="admin-supplies-table"></tbody></table></div>
+</div>
+<div class="admin-section">
+<div class="admin-section-header"><h3 class="admin-section-title"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Tous les Besoins</h3></div>
+<div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Photo</th><th>Produit</th><th>Quantité</th><th>Prix Max</th><th>Région</th><th>Revendeur</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="admin-demands-table"></tbody></table></div>
+</div>
+</div>
+</section>
+
+<!-- PAGE: INSCRIPTION -->
+<section id="register" class="page-section hidden">
+<div class="card" style="width:100%;max-width:560px;padding:1.75rem;margin:1.75rem auto">
+<div class="text-center" style="margin-bottom:1.5rem">
+<div class="logo" style="justify-content:center;margin-bottom:0.65rem;font-size:1.55rem">JOKA<span style="color:var(--primary);-webkit-text-fill-color:var(--primary)">LANTE</span></div>
+<h2 style="font-size:1.3rem;font-weight:700">Créer un compte</h2>
+</div>
+<form id="reg-form" onsubmit="handleRegister(event)" novalidate>
+<div class="grid grid-2" style="margin-bottom:0.85rem">
+<div class="type-option" id="opt-prod" onclick="selectType('fermier')" role="radio" aria-checked="false" tabindex="0" style="border:1.5px solid #e2e8f0;border-radius:var(--radius-lg);padding:1rem;text-align:center;cursor:pointer;transition:var(--transition)">
+<i class="fas fa-tractor" style="font-size:1.5rem;color:var(--gray);margin-bottom:0.3rem;display:block" aria-hidden="true"></i>
+<p style="font-weight:600;font-size:0.8rem">Fermier Producteur</p>
+</div>
+<div class="type-option" id="opt-rev" onclick="selectType('revendeur')" role="radio" aria-checked="false" tabindex="0" style="border:1.5px solid #e2e8f0;border-radius:var(--radius-lg);padding:1rem;text-align:center;cursor:pointer;transition:var(--transition)">
+<i class="fas fa-store" style="font-size:1.5rem;color:var(--gray);margin-bottom:0.3rem;display:block" aria-hidden="true"></i>
+<p style="font-weight:600;font-size:0.8rem">Revendeur</p>
+</div>
+</div>
+<input type="hidden" id="reg-type" required>
+<div class="input-group"><label for="reg-name">Nom complet <span aria-hidden="true">*</span></label><input type="text" id="reg-name" class="form-control" required minlength="2"></div>
+<div class="input-group"><label for="reg-email">Email <span aria-hidden="true">*</span></label><input type="email" id="reg-email" class="form-control" required></div>
+<div class="input-group"><label for="reg-password">Mot de passe <span aria-hidden="true">*</span></label><input type="password" id="reg-password" class="form-control" required minlength="6" oninput="checkPasswordStrength(this.value)"><div class="password-strength"><div class="password-strength-bar" id="password-strength-bar"></div></div><span class="password-hints">Minimum 6 caractères</span></div>
+<div class="input-group"><label for="reg-phone">Téléphone <span aria-hidden="true">*</span></label><input type="tel" id="reg-phone" class="form-control" placeholder="+221 XX XXX XX XX" required></div>
+<div class="input-group"><label for="reg-city">Ville <span aria-hidden="true">*</span></label><select id="reg-city" class="form-control" required></select></div>
+<div class="input-group"><label for="reg-address">Adresse complète <span aria-hidden="true">*</span></label><input type="text" id="reg-address" class="form-control" placeholder="Quartier, rue, numéro..." required></div>
+<div class="input-group"><label for="reg-specialty">Spécialité / Produits <span aria-hidden="true">*</span></label><input type="text" id="reg-specialty" class="form-control" placeholder="Ex: tomate, poulet, oeufs" required></div>
+<div class="input-group"><label for="reg-description">Description de l'activité</label><textarea id="reg-description" class="form-control" rows="2" placeholder="Décrivez votre activité..."></textarea></div>
+<button type="submit" class="btn btn-primary" style="width:100%;padding:0.75rem">Créer</button>
+</form>
+<p style="text-align:center;margin-top:1rem;color:var(--gray);font-size:0.75rem">Déjà un compte ? <a onclick="navigateTo('login')" style="color:var(--primary);font-weight:600;cursor:pointer">Se connecter</a></p>
+</div>
+</section>
+
+<!-- PAGE: CONNEXION -->
+<section id="login" class="page-section hidden">
+<div class="card" style="width:100%;max-width:380px;padding:1.75rem;margin:1.75rem auto">
+<div class="text-center" style="margin-bottom:1.5rem">
+<div class="logo" style="justify-content:center;margin-bottom:0.65rem;font-size:1.55rem">JOKA<span style="color:var(--primary);-webkit-text-fill-color:var(--primary)">LANTE</span></div>
+<h2 style="font-size:1.3rem;font-weight:700">Connexion</h2>
+</div>
+<form onsubmit="handleLogin(event)" novalidate>
+<div class="input-group"><label for="login-email">Email</label><input type="email" id="login-email" class="form-control" required></div>
+<div class="input-group"><label for="login-password">Mot de passe</label><input type="password" id="login-password" class="form-control" required></div>
+<button type="submit" class="btn btn-primary" style="width:100%;padding:0.75rem">Se connecter</button>
+<div class="text-center"><a class="forgot-link" onclick="openModal('forgot-password-modal')" style="color:var(--primary);font-size:0.75rem;cursor:pointer;text-decoration:underline">Mot de passe oublié ?</a></div>
+</form>
+<p style="text-align:center;margin-top:1rem;color:var(--gray);font-size:0.75rem">Pas encore de compte ? <a onclick="navigateTo('register')" style="color:var(--primary);font-weight:600;cursor:pointer">S'inscrire</a></p>
+</div>
+</section>
+
+<!-- PAGE: DASHBOARD -->
+<section id="dashboard" class="page-section hidden" style="background:linear-gradient(135deg,#f0fdf4 0%,#f0f9ff 100%)">
+<div class="dashboard-layout">
+<aside class="sidebar">
+<div class="sidebar-profile">
+<div class="avatar" id="dash-avatar">MD</div>
+<h3 id="dash-name" style="font-size:0.9rem;font-weight:700">Utilisateur</h3>
+<p id="dash-role" style="color:var(--primary);font-size:0.75rem;font-weight:600">Revendeur</p>
+<span id="dash-city" style="font-size:0.7rem;color:var(--gray)">Dakar</span>
+</div>
+<div>
+<p style="font-size:0.6rem;text-transform:uppercase;color:var(--gray);font-weight:700;margin-bottom:0.65rem;letter-spacing:0.6px">Menu</p>
+<ul style="display:flex;flex-direction:column;gap:0.3rem">
+<li><a class="nav-link" style="color:var(--primary);background:rgba(5,150,105,0.08);padding:0.65rem 0.75rem;border-radius:var(--radius);display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-weight:600;font-size:0.75rem"><i class="fas fa-home" aria-hidden="true"></i> Marché</a></li>
+<li id="menu-supply" class="hidden"><a onclick="openModal('supply-modal')" class="nav-link" style="padding:0.65rem 0.75rem;border-radius:var(--radius);display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-weight:600;font-size:0.75rem"><i class="fas fa-plus-circle" aria-hidden="true"></i> Disponibilité</a></li>
+<li id="menu-demand" class="hidden"><a onclick="openModal('demand-modal')" class="nav-link" style="padding:0.65rem 0.75rem;border-radius:var(--radius);display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-weight:600;font-size:0.75rem"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Besoin</a></li>
+<li><a onclick="switchTab('history')" class="nav-link" style="padding:0.65rem 0.75rem;border-radius:var(--radius);display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-weight:600;font-size:0.75rem"><i class="fas fa-history" aria-hidden="true"></i> Historique</a></li>
+<li><a onclick="switchTab('contacts')" class="nav-link" style="padding:0.65rem 0.75rem;border-radius:var(--radius);display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-weight:600;font-size:0.75rem"><i class="fas fa-address-book" aria-hidden="true"></i> Contacts</a></li>
+<li><a onclick="openModal('needs-modal')" class="nav-link" style="padding:0.65rem 0.75rem;border-radius:var(--radius);display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-weight:600;font-size:0.75rem"><i class="fas fa-filter" aria-hidden="true"></i> Filtres</a></li>
+<li style="border-top:1px solid #e2e8f0;padding-top:0.5rem;margin-top:0.5rem"><a onclick="openModal('password-change-modal')" class="nav-link" style="padding:0.65rem 0.75rem;border-radius:var(--radius);display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-weight:600;font-size:0.75rem;color:var(--warning)"><i class="fas fa-key" aria-hidden="true"></i> Modifier mot de passe</a></li>
+</ul>
+</div>
+</aside>
+<main class="main-content">
+<div class="stats-row">
+<div class="stat-box"><div class="stat-label"><i class="fas fa-globe text-supply" aria-hidden="true"></i> Marché</div><div class="stat-value text-supply" id="stat-market">0</div></div>
+<div class="stat-box"><div class="stat-label"><i class="fas fa-history text-warning" aria-hidden="true"></i> Historique</div><div class="stat-value" style="color:var(--warning)" id="stat-history">0</div></div>
+<div class="stat-box"><div class="stat-label"><i class="fas fa-filter" style="color:#d97706" aria-hidden="true"></i> Filtrées</div><div class="stat-value" style="color:#d97706" id="stat-filtered">0</div></div>
+<div class="stat-box"><div class="stat-label"><i class="fas fa-address-book" style="color:#8b5cf6" aria-hidden="true"></i> Contacts</div><div class="stat-value" style="color:#8b5cf6" id="stat-contacts">0</div></div>
+</div>
+<div class="needs-filter-bar hidden" id="needs-filter-bar">
+<div class="needs-filter-header">
+<div class="needs-filter-title"><i class="fas fa-filter" aria-hidden="true"></i> Vos Besoins</div>
+<div class="flex gap-2">
+<button class="btn btn-sm btn-ghost" onclick="openModal('needs-modal')">Modifier</button>
+<button class="btn btn-sm btn-outline" style="color:#92400e;border-color:#d97706" onclick="clearNeedsFilter()">Tout Voir</button>
+</div>
+</div>
+<div class="active-needs-tags" id="active-needs-tags"></div>
+</div>
+<div class="tabs">
+<div class="tab active" id="tab-market" onclick="switchTab('market')"><i class="fas fa-globe" aria-hidden="true"></i> Marché</div>
+<div class="tab" id="tab-history" onclick="switchTab('history')"><i class="fas fa-history" aria-hidden="true"></i> Historique</div>
+<div class="tab" id="tab-contacts" onclick="switchTab('contacts')"><i class="fas fa-address-book" aria-hidden="true"></i> Contacts</div>
+</div>
+<div id="content-area"></div>
+</main>
+</div>
+</section>
+
+<!-- MODALS (supply, demand, password, forgot, etc.) -->
+<!-- Pour garder le code concis, les modals sont identiques à la version précédente -->
+<!-- Copie les modals de la version précédente ici si nécessaire -->
+
+<!-- Live region for accessibility -->
+<div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<!-- === JAVASCRIPT === -->
+<script>
+// === CONFIG ===
+const DB_KEY='jokalante_db';
+const RESET_TOKENS_KEY='jokalante_reset_tokens';
+const CLOUDINARY_CLOUD_NAME=''; // ← REMPLACE PAR TON CLOUD NAME CLOUDINARY
+const REGIONS=['Dakar','Thiès','Saint-Louis','Diourbel','Louga','Kaolack','Ziguinchor','Tambacounda'];
+const UNITS={kg:'Kilogramme (kg)',sac:'Sac (50kg)',tonne:'Tonne (T)',unite:'Unité (u)',caisse:'Caisse',panier:'Panier',tablette:'Tablette (30 oeufs)',litre:'Litre (L)'};
+const PRODUCTS=[
+{id:'tomate',name:'Tomate',image:'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&h=300'},
+{id:'oignon',name:'Oignon',image:'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=400&h=300'},
+{id:'riz',name:'Riz',image:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=300'},
+{id:'arachide',name:'Arachide',image:'https://images.unsplash.com/photo-1627993072353-681a6e3a8084?w=400&h=300'},
+{id:'mangue',name:'Mangue',image:'https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=300'},
+{id:'pomme_de_terre',name:'Pomme de terre',image:'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300'},
+{id:'mais',name:'Maïs',image:'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300'},
+{id:'poulet_chair',name:'Poulet de Chair',image:'https://images.unsplash.com/photo-1587593810167-a6b240506c08?w=400&h=300'},
+{id:'poulet_local',name:'Poulet Local',image:'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400&h=300'},
+{id:'oeufs',name:'Oeufs',image:'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&h=300'},
+{id:'citron',name:'Citron',image:'https://images.unsplash.com/photo-1590502593747-42a996133562?w=400&h=300'},
+{id:'goyave',name:'Goyave',image:'https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=400&h=300'},
+{id:'poisson_elevage',name:'Poisson d\'Élevage',image:'https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=400&h=300'},
+{id:'lait',name:'Lait',image:'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&h=300'},
+{id:'legumes',name:'Légumes Variés',image:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300'},
+{id:'fruits',name:'Fruits Variés',image:'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=400&h=300'}
+];
+const ADMIN={id:0,name:'Administrateur',email:'admin@jokalante.sn',password:'admin123',type:'admin',phone:'+221 77 000 00 00',city:'Dakar'};
+
+// === STATE ===
+let db={users:[],supplies:[],demands:[],contacts:[]};
+let currentUser=null;
+let catalogFilterType='all';
+let userNeedsFilter=[];
+let showAllOffers=true;
+let historyTab='supply';
+let contactsFilter='all';
+let activeFilters={region:'',product:'',minPrice:'',maxPrice:'',showOnlyAvailable:false};
+let resetTokens={};
+
+// === INIT ===
+function init(){
+loadDB();
+loadResetTokens();
+populateRegions();
+populateProductSelects();
+populateUnitSelects();
+renderCatalog();
+updateAuthUI();
+}
+
+function loadDB(){
+try{
+const d=localStorage.getItem(DB_KEY);
+if(d){db=JSON.parse(d);}
+else{
+db={users:[],supplies:[
+{id:1,product:'tomate',productName:'Tomate',quantity:500,unit:'kg',price:250,region:'Dakar',producer:'Ferme Bio',available:true,ownerId:2,image:PRODUCTS[0].image},
+{id:2,product:'poulet_chair',productName:'Poulet de Chair',quantity:100,unit:'unite',price:3500,region:'Thiès',producer:'Ferme Avicole',available:true,ownerId:3,image:PRODUCTS[7].image},
+{id:3,product:'oeufs',productName:'Oeufs',quantity:500,unit:'tablette',price:75,region:'Diourbel',producer:'Ferme des Oeufs',available:true,ownerId:4,image:PRODUCTS[9].image}
+],demands:[
+{id:1,product:'tomate',productName:'Tomate',quantity:800,unit:'kg',maxPrice:300,frequency:'hebdo',reseller:'Marché Sandaga',region:'Dakar',available:true,ownerId:5,image:PRODUCTS[0].image}
+],contacts:[]};
+saveDB();
+}
+}catch(e){console.error('DB load error:',e);}}
+
+function saveDB(){try{localStorage.setItem(DB_KEY,JSON.stringify(db));}catch(e){console.error('DB save error:',e);}}
+function loadResetTokens(){try{const t=localStorage.getItem(RESET_TOKENS_KEY);if(t){resetTokens=JSON.parse(t);}}catch(e){resetTokens={};}}
+function saveResetTokens(){try{localStorage.setItem(RESET_TOKENS_KEY,JSON.stringify(resetTokens));}catch(e){}}
+
+function populateRegions(){const selects=['reg-city','supply-region','edit-supply-region','catalog-region','admin-user-city','admin-edit-supply-region'];selects.forEach(id=>{const el=document.getElementById(id);if(el){el.innerHTML='<option value="">Sélectionner...</option>'+REGIONS.map(r=>'<option value="'+r+'">'+r+'</option>').join('');}});}
+function populateProductSelects(){['supply-product','demand-product'].forEach(id=>{const el=document.getElementById(id);if(el){el.innerHTML='<option value="">Sélectionner...</option>'+PRODUCTS.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('');}});}
+function populateUnitSelects(){const selects=['supply-unit','demand-unit','edit-supply-unit','edit-demand-unit','admin-edit-supply-unit','admin-edit-demand-unit'];selects.forEach(id=>{const el=document.getElementById(id);if(el){el.innerHTML='<option value="">Sélectionner l\'unité...</option>'+Object.entries(UNITS).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');}});}
+function getUnitLabel(u){return UNITS[u]||u;}
+function getUnitShort(u){return u||'kg';}
+
+// === NAVIGATION ===
+function navigateTo(pageId){document.querySelectorAll('.page-section').forEach(el=>el.classList.add('hidden'));const page=document.getElementById(pageId);if(page){page.classList.remove('hidden');}window.scrollTo(0,0);if(pageId==='dashboard'&&currentUser){setTimeout(()=>loadDashboard(),100);}if(pageId==='admin'){loadAdminDashboard();}if(pageId==='home'){renderCatalog();}}
+function selectType(type){document.getElementById('reg-type').value=type;document.querySelectorAll('.type-option').forEach(el=>{el.style.borderColor='#e2e8f0';el.style.background='white';});const sel=document.getElementById(type==='fermier'?'opt-prod':'opt-rev');if(sel){sel.style.borderColor='var(--primary)';sel.style.background='rgba(5,150,105,0.08)';}}
+
+// === AUTH ===
+async function hashPassword(pwd){const enc=new TextEncoder();const buf=await crypto.subtle.digest('SHA-256',enc.encode(pwd));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');}
+async function handleRegister(e){e.preventDefault();const email=document.getElementById('reg-email').value.trim().toLowerCase();const pwd=document.getElementById('reg-password').value;const exists=db.users.find(u=>u.email===email);if(exists){showAlert('⚠️ Email déjà utilisé','error');return;}const hash=await hashPassword(pwd);currentUser={id:Date.now(),name:document.getElementById('reg-name').value,email,password:hash,phone:document.getElementById('reg-phone').value,city:document.getElementById('reg-city').value,address:document.getElementById('reg-address').value,specialty:document.getElementById('reg-specialty').value,description:document.getElementById('reg-description').value,type:document.getElementById('reg-type').value};db.users.push({...currentUser,password:hash});saveDB();updateAuthUI();navigateTo('dashboard');setTimeout(()=>openModal('needs-modal'),500);showAlert('✅ Compte créé!','success');}
+async function handleLogin(e){e.preventDefault();const email=document.getElementById('login-email').value.trim().toLowerCase();const pwd=document.getElementById('login-password').value;const hash=await hashPassword(pwd);if(email===ADMIN.email&&pwd===ADMIN.password){currentUser={...ADMIN};updateAuthUI();navigateTo('admin');showAlert('✅ Admin connecté!','admin');return;}const user=db.users.find(u=>u.email===email&&u.password===hash);if(!user){showAlert('⚠️ Identifiants incorrects','error');return;}currentUser={...user,password:undefined};updateAuthUI();navigateTo('dashboard');showAlert('✅ Connecté!','success');}
+function logout(){currentUser=null;userNeedsFilter=[];showAllOffers=true;activeFilters={region:'',product:'',minPrice:'',maxPrice:'',showOnlyAvailable:false};updateAuthUI();navigateTo('home');showAlert('👋 Déconnecté','success');}
+function updateAuthUI(){if(currentUser){document.getElementById('public-nav').classList.add('hidden');document.getElementById('public-actions').classList.add('hidden');document.getElementById('user-actions').classList.remove('hidden');document.getElementById('nav-username').textContent=currentUser.name;if(currentUser.type==='admin'){document.getElementById('admin-nav').classList.remove('hidden');}else{document.getElementById('admin-nav').classList.add('hidden');}if(currentUser.type!=='admin'){document.getElementById('dash-name').textContent=currentUser.name;document.getElementById('dash-city').textContent=currentUser.city;document.getElementById('dash-role').textContent=currentUser.type==='fermier'?'Fermier Producteur':'Revendeur';const menuSupply=document.getElementById('menu-supply');const menuDemand=document.getElementById('menu-demand');if(menuSupply)menuSupply.classList.toggle('hidden',currentUser.type!=='fermier');if(menuDemand)menuDemand.classList.toggle('hidden',currentUser.type!=='revendeur');}}else{document.getElementById('public-nav').classList.remove('hidden');document.getElementById('public-actions').classList.remove('hidden');document.getElementById('user-actions').classList.add('hidden');document.getElementById('admin-nav').classList.add('hidden');}}
+function isAdmin(){return currentUser&&currentUser.type==='admin';}
+function isOwner(item){return currentUser&&item.ownerId===currentUser.id;}
+function isContactAdded(name,type){return db.contacts.some(c=>c.name===name&&c.type===type);}
+function getAllowedContactType(){if(!currentUser)return null;return currentUser.type==='fermier'?'revendeur':'fermier';}
+function getFilteredContacts(){const t=getAllowedContactType();return t?db.contacts.filter(c=>c.type===t):[];}
+
+// === IMAGE UPLOAD (Cloudinary) ===
+async function uploadToCloudinary(file){
+if(!CLOUDINARY_CLOUD_NAME){console.warn('Cloudinary non configuré');return null;}
+const formData=new FormData();
+formData.append('file',file);
+formData.append('upload_preset','jokalante_preset');
+formData.append('folder','jokalante');
+try{
+const res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,{method:'POST',body:formData});
+const data=await res.json();
+return data.secure_url;
+}catch(e){console.error('Upload error:',e);return null;}
+}
+function handleImageUpload(input,callback){
+const file=input.files[0];
+if(!file){callback(null);return;}
+if(file.size>5*1024*1024){showAlert('⚠️ Image trop lourde (max 5MB)','error');callback(null);return;}
+uploadToCloudinary(file).then(url=>callback(url||null));
+}
+
+// === PASSWORD ===
+function checkPasswordStrength(pwd){const bar=document.getElementById('password-strength-bar')||document.getElementById('new-password-strength-bar')||document.getElementById('reset-password-strength-bar');if(!bar)return;let s='weak';if(pwd.length>=8&&/[A-Z]/.test(pwd)&&/[0-9]/.test(pwd))s='strong';else if(pwd.length>=6)s='medium';bar.className='password-strength-bar '+s;}
+async function changePassword(e){e.preventDefault();const cur=document.getElementById('current-password').value;const neu=document.getElementById('new-password').value;const conf=document.getElementById('confirm-password').value;if(neu!==conf){showAlert('⚠️ Mots de passe différents','error');return;}if(neu.length<6){showAlert('⚠️ Minimum 6 caractères','error');return;}const curHash=await hashPassword(cur);if(currentUser.id===0){if(cur!==ADMIN.password){showAlert('⚠️ Mot de passe actuel incorrect','error');return;}ADMIN.password=neu;showAlert('✅ Mot de passe admin modifié!','success');}else{const u=db.users.find(x=>x.id===currentUser.id);if(!u||u.password!==curHash){showAlert('⚠️ Mot de passe actuel incorrect','error');return;}u.password=await hashPassword(neu);saveDB();showAlert('✅ Mot de passe modifié!','success');}closeModal('password-change-modal');e.target.reset();}
+async function forgotPassword(e){e.preventDefault();const email=document.getElementById('forgot-email').value.trim().toLowerCase();const user=db.users.find(u=>u.email===email);if(!user&&email!==ADMIN.email){showAlert('⚠️ Email non trouvé','error');return;}const token=Math.random().toString(36).substring(2,15)+Math.random().toString(36).substring(2,15);resetTokens[email]={token,expires:Date.now()+3600000,email};saveResetTokens();document.getElementById('reset-email').value=email;document.getElementById('reset-token').value=token;closeModal('forgot-password-modal');openModal('reset-password-modal');showAlert('📧 Lien généré (simulation)','success');}
+async function resetPassword(e){e.preventDefault();const email=document.getElementById('reset-email').value.trim().toLowerCase();const token=document.getElementById('reset-token').value;const neu=document.getElementById('reset-password').value;const conf=document.getElementById('reset-confirm').value;const td=resetTokens[email];if(!td||td.token!==token){showAlert('⚠️ Lien invalide','error');return;}if(Date.now()>td.expires){showAlert('⚠️ Lien expiré','error');return;}if(neu!==conf){showAlert('⚠️ Mots de passe différents','error');return;}if(neu.length<6){showAlert('⚠️ Minimum 6 caractères','error');return;}if(email===ADMIN.email){ADMIN.password=neu;showAlert('✅ Mot de passe admin réinitialisé!','success');}else{const u=db.users.find(x=>x.email===email);if(u){u.password=await hashPassword(neu);saveDB();showAlert('✅ Mot de passe réinitialisé!','success');}}delete resetTokens[email];saveResetTokens();closeModal('reset-password-modal');navigateTo('login');e.target.reset();}
+
+// === CATALOGUE ===
+function filterCatalogType(type){catalogFilterType=type;document.querySelectorAll('.catalog-filter-tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false');if(t.dataset.type===type){t.classList.add('active');t.setAttribute('aria-selected','true');}});renderCatalog();}
+function renderCatalog(){const search=document.getElementById('catalog-search')?.value.toLowerCase()||'';const region=document.getElementById('catalog-region')?.value||'';const maxPrice=document.getElementById('catalog-price')?.value?parseInt(document.getElementById('catalog-price').value):null;const grid=document.getElementById('catalog-grid');let items=[];if(catalogFilterType!=='demand')db.supplies.filter(s=>s.available).forEach(s=>{if(search&&!s.productName.toLowerCase().includes(search))return;if(region&&s.region!==region)return;if(maxPrice&&s.price>maxPrice)return;items.push({type:'supply',...s});});if(catalogFilterType!=='supply')db.demands.filter(d=>d.available).forEach(d=>{if(search&&!d.productName.toLowerCase().includes(search))return;if(region&&d.region!==region)return;if(maxPrice&&d.maxPrice>maxPrice)return;items.push({type:'demand',...d});});if(items.length===0){grid.innerHTML='<div class="text-center" style="grid-column:1/-1;padding:2rem"><i class="fas fa-inbox" style="font-size:3rem;color:var(--gray-light);margin-bottom:0.65rem" aria-hidden="true"></i><h3 style="font-size:1.1rem;color:var(--dark)">Aucun résultat</h3></div>';return;}grid.innerHTML=items.map(it=>{const prod=PRODUCTS.find(p=>p.id===it.product);const img=it.image||prod?.image||'https://via.placeholder.com/400x300';const owner=currentUser&&it.ownerId===currentUser.id;const unit=getUnitShort(it.unit);if(it.type==='supply'){return `<div class="catalog-card supply" onclick="${owner?'editSupply('+it.id+')':'navigateTo(\'login\')'}"><div class="catalog-img"><img src="${img}" alt="${it.productName}" onerror="this.src='https://via.placeholder.com/400x300'"><span class="catalog-type-badge supply"><i class="fas fa-box-open" aria-hidden="true"></i> Offre</span><span class="catalog-offers-count">${it.quantity} ${unit}</span></div><div class="catalog-body"><h3 class="catalog-title">${it.productName}</h3><div style="font-size:0.75rem;color:var(--gray);margin-bottom:0.5rem"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${it.region}</div><div class="catalog-stats"><div class="catalog-stat"><div class="catalog-stat-value">${it.quantity} ${unit}</div><div class="catalog-stat-label">Quantité</div></div><div class="catalog-stat"><div class="catalog-stat-value">${it.available?'Disponible':'Non'}</div><div class="catalog-stat-label">État</div></div></div><div class="catalog-price-range"><span class="catalog-price-label">Prix / ${unit}</span><span class="catalog-price-value">${it.price.toLocaleString()} FCFA</span></div><div class="catalog-footer"><span class="catalog-region"><i class="fas fa-clock" aria-hidden="true"></i> ${new Date().toLocaleDateString('fr-FR')}</span><span class="catalog-action">${owner?'<i class="fas fa-edit" aria-hidden="true"></i> Modifier':'<i class="fas fa-lock" aria-hidden="true"></i> Connectez-vous'}</span></div></div></div>`;}else{return `<div class="catalog-card demand" onclick="${owner?'editDemand('+it.id+')':'navigateTo(\'login\')'}"><div class="catalog-img"><img src="${img}" alt="${it.productName}" onerror="this.src='https://via.placeholder.com/400x300'"><span class="catalog-type-badge demand"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Besoin</span><span class="catalog-offers-count">${it.quantity} ${unit}</span></div><div class="catalog-body"><h3 class="catalog-title">${it.productName}</h3><div style="font-size:0.75rem;color:var(--gray);margin-bottom:0.5rem"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${it.region}</div><div class="catalog-stats"><div class="catalog-stat"><div class="catalog-stat-value">${it.quantity} ${unit}</div><div class="catalog-stat-label">Quantité</div></div><div class="catalog-stat"><div class="catalog-stat-value">${it.frequency}</div><div class="catalog-stat-label">Fréq.</div></div></div><div class="catalog-price-range demand"><span class="catalog-price-label">Prix Max / ${unit}</span><span class="catalog-price-value">${it.maxPrice.toLocaleString()} FCFA</span></div><div class="catalog-footer"><span class="catalog-region"><i class="fas fa-clock" aria-hidden="true"></i> ${new Date().toLocaleDateString('fr-FR')}</span><span class="catalog-action">${owner?'<i class="fas fa-edit" aria-hidden="true"></i> Modifier':'<i class="fas fa-lock" aria-hidden="true"></i> Connectez-vous'}</span></div></div></div>`;}}).join('');}
+function filterCatalog(){renderCatalog();}
+
+// === DASHBOARD ===
+function loadDashboard(){if(!currentUser)return;const fermier=currentUser.type==='fermier';document.getElementById('stat-market').textContent=fermier?getMarketDemands().length:getMarketSupplies().length;document.getElementById('stat-history').textContent=getHistorySupplies().length+getHistoryDemands().length;document.getElementById('stat-filtered').textContent=fermier?getMarketDemands().length:getMarketSupplies().length;document.getElementById('stat-contacts').textContent=getFilteredContacts().length;updateNeedsFilterBar();switchTab('market');populateProductSelects();populateRegions();populateUnitSelects();}
+function switchTab(tab){if(tab==='contacts'&&!currentUser){showAlert('⚠️ Connexion requise','error');return;}document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+tab)?.classList.add('active');const area=document.getElementById('content-area');area.innerHTML='';if(tab==='market'){renderAdvancedFilters();refreshMarketResults();}else if(tab==='history'){renderHistory();}else if(tab==='contacts'){renderContacts();}}
+function getMarketSupplies(){let f=db.supplies.filter(s=>s.ownerId!==currentUser?.id&&s.available);if(!showAllOffers&&userNeedsFilter.length>0)f=f.filter(s=>userNeedsFilter.includes(s.product));if(activeFilters.region)f=f.filter(s=>s.region===activeFilters.region);if(activeFilters.product)f=f.filter(s=>s.productName.toLowerCase().includes(activeFilters.product.toLowerCase()));if(activeFilters.minPrice)f=f.filter(s=>s.price>=parseInt(activeFilters.minPrice));if(activeFilters.maxPrice)f=f.filter(s=>s.price<=parseInt(activeFilters.maxPrice));return f;}
+function getMarketDemands(){let f=db.demands.filter(d=>d.ownerId!==currentUser?.id&&d.available);if(activeFilters.region)f=f.filter(d=>d.region===activeFilters.region);if(activeFilters.product)f=f.filter(d=>d.productName.toLowerCase().includes(activeFilters.product.toLowerCase()));return f;}
+function getHistorySupplies(){return db.supplies.filter(s=>s.ownerId===currentUser?.id);}
+function getHistoryDemands(){return db.demands.filter(d=>d.ownerId===currentUser?.id);}
+function renderAdvancedFilters(){const area=document.getElementById('content-area');if(area.querySelector('.advanced-filters'))return;area.insertAdjacentHTML('afterbegin',`<div class="advanced-filters"><div class="filters-header"><div class="filters-title"><i class="fas fa-sliders-h" aria-hidden="true"></i> Filtres</div><button class="btn btn-sm btn-ghost" onclick="resetFilters()"><i class="fas fa-undo" aria-hidden="true"></i> Réinitialiser</button></div><div class="filters-grid"><div class="input-group" style="margin-bottom:0"><label><i class="fas fa-box" aria-hidden="true"></i> Produit</label><input type="text" id="filter-product" class="form-control" value="${activeFilters.product}" placeholder="Ex: tomate..." oninput="applyFilters()"></div><div class="input-group" style="margin-bottom:0"><label><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Région</label><select id="filter-region" class="form-control" onchange="applyFilters()"><option value="">Toutes</option>${REGIONS.map(r=>'<option value="'+r+'" '+(activeFilters.region===r?'selected':'')+'>'+r+'</option>').join('')}</select></div><div class="input-group" style="margin-bottom:0"><label><i class="fas fa-arrow-up" aria-hidden="true"></i> Prix Min</label><input type="number" id="filter-min-price" class="form-control" value="${activeFilters.minPrice}" onchange="applyFilters()"></div><div class="input-group" style="margin-bottom:0"><label><i class="fas fa-arrow-down" aria-hidden="true"></i> Prix Max</label><input type="number" id="filter-max-price" class="form-control" value="${activeFilters.maxPrice}" onchange="applyFilters()"></div></div><div class="active-filters" id="active-filters-display"></div></div><div id="market-results"></div>`);updateActiveFiltersDisplay();}
+function applyFilters(){activeFilters.region=document.getElementById('filter-region').value;activeFilters.product=document.getElementById('filter-product').value.trim();activeFilters.minPrice=document.getElementById('filter-min-price').value;activeFilters.maxPrice=document.getElementById('filter-max-price').value;updateActiveFiltersDisplay();refreshMarketResults();}
+function refreshMarketResults(){const c=document.getElementById('market-results');if(!c)return;const fermier=currentUser.type==='fermier';if(fermier){const dms=getMarketDemands();c.innerHTML='<div style="margin-top:1rem"><h3 style="font-weight:700;color:var(--demand);margin-bottom:0.65rem;font-size:1rem"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Besoins du Marché ('+dms.length+')</h3>'+(dms.length===0?'<div class="card" style="padding:1.5rem;text-align:center"><i class="fas fa-inbox" style="font-size:2.25rem;color:var(--gray-light);margin-bottom:0.5rem" aria-hidden="true"></i><p style="color:var(--gray);font-size:0.8rem">Aucun besoin</p></div>':dms.map(d=>renderDemandCard(d,false)).join(''))+'</div>';}else{const sps=getMarketSupplies();c.innerHTML='<div style="margin-top:1rem"><h3 style="font-weight:700;color:var(--supply);margin-bottom:0.65rem;font-size:1rem"><i class="fas fa-box-open" aria-hidden="true"></i> Disponibilités du Marché ('+sps.length+')</h3>'+(sps.length===0?'<div class="card" style="padding:1.5rem;text-align:center"><i class="fas fa-inbox" style="font-size:2.25rem;color:var(--gray-light);margin-bottom:0.5rem" aria-hidden="true"></i><p style="color:var(--gray);font-size:0.8rem">Aucune offre</p></div>':sps.map(s=>renderSupplyCard(s,false)).join(''))+'</div>';}}
+function resetFilters(){activeFilters={region:'',product:'',minPrice:'',maxPrice:'',showOnlyAvailable:false};document.getElementById('filter-region').value='';document.getElementById('filter-product').value='';document.getElementById('filter-min-price').value='';document.getElementById('filter-max-price').value='';updateActiveFiltersDisplay();refreshMarketResults();}
+function updateActiveFiltersDisplay(){const c=document.getElementById('active-filters-display');if(!c)return;const tags=[];if(activeFilters.product)tags.push('<span class="active-filter-tag"><i class="fas fa-box" aria-hidden="true"></i> '+activeFilters.product+' <button onclick="removeFilter(\'product\')">&times;</button></span>');if(activeFilters.region)tags.push('<span class="active-filter-tag">'+activeFilters.region+' <button onclick="removeFilter(\'region\')">&times;</button></span>');if(activeFilters.minPrice)tags.push('<span class="active-filter-tag">Min: '+activeFilters.minPrice+' <button onclick="removeFilter(\'minPrice\')">&times;</button></span>');if(activeFilters.maxPrice)tags.push('<span class="active-filter-tag">Max: '+activeFilters.maxPrice+' <button onclick="removeFilter(\'maxPrice\')">&times;</button></span>');c.innerHTML=tags.length>0?tags.join(''):'<span style="color:var(--gray);font-size:0.7rem"><i class="fas fa-info-circle" aria-hidden="true"></i> Aucun filtre</span>';}
+function removeFilter(t){if(t==='region'){activeFilters.region='';document.getElementById('filter-region').value='';}if(t==='product'){activeFilters.product='';document.getElementById('filter-product').value='';}if(t==='minPrice'){activeFilters.minPrice='';document.getElementById('filter-min-price').value='';}if(t==='maxPrice'){activeFilters.maxPrice='';document.getElementById('filter-max-price').value='';}updateActiveFiltersDisplay();refreshMarketResults();}
+function renderSupplyCard(s,owner){const added=isContactAdded(s.producer,'fermier');const unit=getUnitShort(s.unit);return `<div class="offer-card ${s.available?'':'unavailable'}"><div class="card-top"><div><span class="product-badge badge-supply"><i class="fas fa-box-open" aria-hidden="true"></i> ${s.productName}</span><span class="status-badge ${s.available?'status-available':'status-unavailable'}">${s.available?'Disponible':'Indisponible'}</span><span class="region-badge"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${s.region}</span>${owner?'<span class="owner-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Mon annonce</span>':''}</div></div><div class="product-name-large">${s.productName}</div><div class="card-meta"><div class="meta-item"><div class="meta-label">Quantité</div><div class="meta-value">${s.quantity} ${unit}</div></div><div class="meta-item"><div class="meta-label">Prix</div><div class="meta-value text-supply">${s.price.toLocaleString()} FCFA/${unit}</div></div><div class="meta-item"><div class="meta-label">Fermier</div><div class="meta-value">${s.producer}</div></div></div><div class="card-actions"><button class="btn btn-primary btn-sm" onclick="alert('Contact: ${s.producer}')" style="background:var(--primary-gradient)"><i class="fas fa-envelope" aria-hidden="true"></i> Contacter</button>${!owner?`<button class="btn btn-add-contact ${added?'added':''}" onclick="addContactFromCard('${s.producer}','fermier','${s.region}','${s.product}')"><i class="fas fa-user-plus" aria-hidden="true"></i> ${added?'Ajouté':'Ajouter Contact'}</button>`:''}${owner?`<div class="action-buttons"><button class="btn-edit btn-sm" onclick="editSupply(${s.id})"><i class="fas fa-edit" aria-hidden="true"></i></button><button class="btn-delete btn-sm" onclick="deleteSupply(${s.id})"><i class="fas fa-trash" aria-hidden="true"></i></button><button class="btn btn-sm ${s.available?'btn-primary':'btn-delete'}" onclick="toggleAvailability(${s.id},'supply')">${s.available?'Disponible':'Indisponible'}</button></div>`:''}</div></div>`;}
+function renderDemandCard(d,owner){const added=isContactAdded(d.reseller,'revendeur');const unit=getUnitShort(d.unit);return `<div class="demand-card ${d.available?'':'unavailable'}"><div class="card-top"><div><span class="product-badge badge-demand"><i class="fas fa-clipboard-list" aria-hidden="true"></i> ${d.productName}</span><span class="status-badge ${d.available?'status-available':'status-unavailable'}">${d.available?'Disponible':'Indisponible'}</span><span class="region-badge"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${d.region}</span>${owner?'<span class="owner-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Ma demande</span>':''}</div></div><div class="product-name-large">${d.productName}</div><div class="card-meta"><div class="meta-item"><div class="meta-label">Quantité</div><div class="meta-value">${d.quantity} ${unit}</div></div><div class="meta-item"><div class="meta-label">Prix Max</div><div class="meta-value text-demand">${d.maxPrice.toLocaleString()} FCFA/${unit}</div></div><div class="meta-item"><div class="meta-label">Fréquence</div><div class="meta-value">${d.frequency}</div></div></div><div class="card-actions"><button class="btn btn-primary btn-sm" onclick="alert('Proposer à: ${d.reseller}')" style="background:linear-gradient(135deg,#3b82f6 0%,#0ea5e9 100%)"><i class="fas fa-phone" aria-hidden="true"></i> Proposer</button>${!owner?`<button class="btn btn-add-contact ${added?'added':''}" onclick="addContactFromCard('${d.reseller}','revendeur','${d.region}','${d.product}')"><i class="fas fa-user-plus" aria-hidden="true"></i> ${added?'Ajouté':'Ajouter Contact'}</button>`:''}${owner?`<div class="action-buttons"><button class="btn-edit btn-sm" onclick="editDemand(${d.id})"><i class="fas fa-edit" aria-hidden="true"></i></button><button class="btn-delete btn-sm" onclick="deleteDemand(${d.id})"><i class="fas fa-trash" aria-hidden="true"></i></button><button class="btn btn-sm ${d.available?'btn-primary':'btn-delete'}" onclick="toggleAvailability(${d.id},'demand')">${d.available?'Disponible':'Indisponible'}</button></div>`:''}</div></div>`;}
+function renderHistory(){const c=document.getElementById('content-area');const sps=getHistorySupplies();const dms=getHistoryDemands();const fermier=currentUser.type==='fermier';const reseller=currentUser.type==='revendeur';c.innerHTML=`<div class="history-section"><div class="history-header"><div class="history-title"><i class="fas fa-history" style="color:var(--warning)" aria-hidden="true"></i> Mon Historique</div><div class="history-tabs">${fermier?`<div class="history-tab ${historyTab==='supply'?'active':''}" onclick="switchHistoryTab('supply')"><i class="fas fa-box-open" aria-hidden="true"></i> Mes Offres (${sps.length})</div>`:''}${reseller?`<div class="history-tab ${historyTab==='demand'?'active':''}" onclick="switchHistoryTab('demand')"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Mes Besoins (${dms.length})</div>`:''}</div></div><div id="history-content">${fermier&&historyTab==='supply'?(sps.length===0?'<p class="text-center" style="padding:1.5rem;color:var(--gray);font-size:0.8rem">Aucune offre</p>':sps.map(s=>renderSupplyCard(s,true)).join('')):''}${reseller&&historyTab==='demand'?(dms.length===0?'<p class="text-center" style="padding:1.5rem;color:var(--gray);font-size:0.8rem">Aucun besoin</p>':dms.map(d=>renderDemandCard(d,true)).join('')):''}</div></div>`;}
+function switchHistoryTab(t){historyTab=t;renderHistory();}
+function renderContacts(){const c=document.getElementById('content-area');if(!currentUser){c.innerHTML='<div class="card" style="text-align:center;padding:2rem"><i class="fas fa-user-lock" style="font-size:3rem;color:var(--gray-light);margin-bottom:0.65rem" aria-hidden="true"></i><h3 style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Accès Restreint</h3><p style="color:var(--gray);margin-bottom:1rem;font-size:0.8rem">Le carnet d\'adresses est uniquement accessible aux utilisateurs connectés.</p><button class="btn btn-primary" onclick="navigateTo(\'login\')" style="padding:0.7rem 1.5rem"><i class="fas fa-sign-in-alt" aria-hidden="true"></i> Se connecter</button></div>';return;}const t=getAllowedContactType();const fc=db.contacts.filter(x=>x.type===t);const fermier=currentUser.type==='fermier';const lbl=fermier?'Revendeurs':'Fermiers';c.innerHTML=`<div class="contacts-header"><div class="contacts-filters"><button class="filter-btn ${contactsFilter==='all'?'active':''}" onclick="filterContacts('all')">Tous ${lbl}</button></div><button class="btn btn-primary btn-sm" onclick="openModal('add-contact-modal')" style="background:linear-gradient(135deg,#8b5cf6 0%,#6366f1 100%)"><i class="fas fa-plus" aria-hidden="true"></i> Ajouter ${lbl}</button></div><div class="contacts-grid">${fc.map(ct=>`<div class="contact-card"><div class="contact-header"><div class="contact-avatar ${ct.type}">${ct.name.charAt(0)}</div><div class="contact-info"><div class="contact-name">${ct.name}</div><span class="contact-type ${ct.type}">${ct.type==='fermier'?'Fermier Producteur':'Revendeur'}</span></div></div><div style="font-size:0.75rem;color:var(--gray);margin:0.3rem 0"><i class="fas fa-phone" aria-hidden="true"></i> ${ct.phone}</div><div style="font-size:0.75rem;color:var(--gray)"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${ct.city}</div><div style="margin-top:0.65rem"><strong style="font-size:0.6rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.3px">Spécialité</strong><div style="display:flex;flex-wrap:wrap;gap:0.3rem;margin-top:0.3rem">${(ct.specialty||[]).map(s=>`<span class="status-badge status-available">${s}</span>`).join('')}</div></div></div>`).join('')}</div>`;}
+function filterContacts(f){contactsFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));event.target.classList.add('active');renderContacts();}
+function addContactFromCard(nm,ty,ci,pr){if(!currentUser){showAlert('⚠️ Connexion requise','error');return;}const t=getAllowedContactType();if(ty!==t){showAlert('⚠️ Type non autorisé','error');return;}if(isContactAdded(nm,ty)){showAlert('✅ Déjà ajouté','success');return;}db.contacts.unshift({id:db.contacts.length+1,name:nm,type:t,phone:'+221 XX XXX XX XX',email:'',city:ci,specialty:pr?[pr]:[]});document.getElementById('stat-contacts').textContent=getFilteredContacts().length;showAlert('✅ Contact ajouté!','success');loadDashboard();}
+function addContact(e){e.preventDefault();if(!currentUser){showAlert('⚠️ Connexion requise','error');closeModal('add-contact-modal');return;}const t=getAllowedContactType();const sp=document.getElementById('contact-specialty').value;const spec=sp?sp.split(',').map(x=>x.trim().toLowerCase()).filter(x=>x):[];db.contacts.unshift({id:db.contacts.length+1,name:document.getElementById('contact-name').value,type:t,phone:document.getElementById('contact-phone').value,email:document.getElementById('contact-email').value,city:document.getElementById('contact-city').value,specialty:spec});closeModal('add-contact-modal');renderContacts();document.getElementById('stat-contacts').textContent=getFilteredContacts().length;showAlert('✅ Contact ajouté!','success');e.target.reset();}
+function toggleAvailability(id,ty){const lst=ty==='supply'?db.supplies:db.demands;const it=lst.find(i=>i.id===id);if(it&&isOwner(it)){it.available=!it.available;loadDashboard();}}
+function editSupply(id){const s=db.supplies.find(x=>x.id===id);if(!s||!isOwner(s))return;document.getElementById('edit-supply-id').value=s.id;document.getElementById('edit-supply-product').value=s.productName;document.getElementById('edit-supply-quantity').value=s.quantity;document.getElementById('edit-supply-unit').value=s.unit;document.getElementById('edit-supply-price').value=s.price;document.getElementById('edit-supply-region').value=s.region;openModal('edit-supply-modal');}
+function updateSupply(e){e.preventDefault();const id=parseInt(document.getElementById('edit-supply-id').value);const s=db.supplies.find(x=>x.id===id);if(s&&isOwner(s)){s.quantity=parseInt(document.getElementById('edit-supply-quantity').value);s.unit=document.getElementById('edit-supply-unit').value;s.price=parseInt(document.getElementById('edit-supply-price').value);s.region=document.getElementById('edit-supply-region').value;saveDB();closeModal('edit-supply-modal');loadDashboard();showAlert('Modifié!','success');}}
+function deleteSupply(id){if(!confirm('Supprimer?'))return;db.supplies=db.supplies.filter(s=>s.id!==id);saveDB();loadDashboard();showAlert('Supprimé!','success');}
+function editDemand(id){const d=db.demands.find(x=>x.id===id);if(!d||!isOwner(d))return;document.getElementById('edit-demand-id').value=d.id;document.getElementById('edit-demand-product').value=d.productName;document.getElementById('edit-demand-quantity').value=d.quantity;document.getElementById('edit-demand-unit').value=d.unit;document.getElementById('edit-demand-price').value=d.maxPrice;document.getElementById('edit-demand-frequency').value=d.frequency;openModal('edit-demand-modal');}
+function updateDemand(e){e.preventDefault();const id=parseInt(document.getElementById('edit-demand-id').value);const d=db.demands.find(x=>x.id===id);if(d&&isOwner(d)){d.quantity=parseInt(document.getElementById('edit-demand-quantity').value);d.unit=document.getElementById('edit-demand-unit').value;d.maxPrice=parseInt(document.getElementById('edit-demand-price').value);d.frequency=document.getElementById('edit-demand-frequency').value;saveDB();closeModal('edit-demand-modal');loadDashboard();showAlert('Modifié!','success');}}
+function deleteDemand(id){if(!confirm('Supprimer?'))return;db.demands=db.demands.filter(d=>d.id!==id);saveDB();loadDashboard();showAlert('Supprimé!','success');}
+function submitSupply(e){e.preventDefault();if(!currentUser)return;const ps=document.getElementById('supply-product');const prod=PRODUCTS.find(p=>p.id===ps.value);handleImageUpload(document.getElementById('supply-image'),(url)=>{db.supplies.unshift({id:Date.now(),product:ps.value,productName:ps.options[ps.selectedIndex].text,quantity:parseInt(document.getElementById('supply-quantity').value),unit:document.getElementById('supply-unit').value,price:parseInt(document.getElementById('supply-price').value),region:document.getElementById('supply-region').value,producer:currentUser.name,available:true,ownerId:currentUser.id,image:url||prod?.image||'https://via.placeholder.com/400x300'});saveDB();closeModal('supply-modal');loadDashboard();renderCatalog();showAlert('Publié!','success');e.target.reset();});}
+function submitDemand(e){e.preventDefault();if(!currentUser)return;const ps=document.getElementById('demand-product');const prod=PRODUCTS.find(p=>p.id===ps.value);handleImageUpload(document.getElementById('demand-image'),(url)=>{db.demands.unshift({id:Date.now(),product:ps.value,productName:ps.options[ps.selectedIndex].text,quantity:parseInt(document.getElementById('demand-quantity').value),unit:document.getElementById('demand-unit').value,maxPrice:parseInt(document.getElementById('demand-price').value),frequency:document.getElementById('demand-frequency').value,reseller:currentUser.name,region:currentUser.city,available:true,ownerId:currentUser.id,image:url||prod?.image||'https://via.placeholder.com/400x300'});saveDB();closeModal('demand-modal');loadDashboard();renderCatalog();showAlert('Publié!','success');e.target.reset();});}
+function initNeedsCheckboxes(){document.getElementById('needs-checkboxes').innerHTML=PRODUCTS.map(p=>`<label style="display:flex;align-items:center;gap:0.3rem;padding:0.55rem;border:1.5px solid #e2e8f0;border-radius:var(--radius);cursor:pointer;transition:var(--transition)"><input type="checkbox" value="${p.id}" ${userNeedsFilter.includes(p.id)?'checked':''}><span style="font-size:0.75rem;font-weight:600">${p.name}</span></label>`).join('');}
+function saveNeedsFilter(e){e.preventDefault();userNeedsFilter=Array.from(document.querySelectorAll('#needs-checkboxes input[type="checkbox"]:checked')).map(cb=>cb.value);showAllOffers=userNeedsFilter.length===0;closeModal('needs-modal');updateNeedsFilterBar();loadDashboard();}
+function clearNeedsFilter(){userNeedsFilter=[];showAllOffers=true;updateNeedsFilterBar();loadDashboard();}
+function updateNeedsFilterBar(){const bar=document.getElementById('needs-filter-bar');const tags=document.getElementById('active-needs-tags');if(userNeedsFilter.length===0&&showAllOffers){bar.classList.add('hidden');}else{bar.classList.remove('hidden');tags.innerHTML=userNeedsFilter.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return `<span class="active-need-tag">${p?.name||id} <button onclick="removeNeedFilter('${id}')">&times;</button></span>`;}).join('');}}
+function removeNeedFilter(id){userNeedsFilter=userNeedsFilter.filter(x=>x!==id);showAllOffers=userNeedsFilter.length===0;updateNeedsFilterBar();loadDashboard();}
+
+// === ADMIN ===
+function loadAdminDashboard(){if(!isAdmin()){showAlert('⚠️ Accès admin requis','error');navigateTo('home');return;}document.getElementById('admin-total-users').textContent=db.users.length+1;document.getElementById('admin-total-supplies').textContent=db.supplies.length;document.getElementById('admin-total-demands').textContent=db.demands.length;document.getElementById('admin-total-contacts').textContent=db.contacts.length;const ut=document.getElementById('admin-users-table');ut.innerHTML='<tr><td>'+ADMIN.name+'</td><td>'+ADMIN.email+'</td><td><span class="contact-type admin">Administrateur</span></td><td>'+ADMIN.city+'</td><td>'+ADMIN.phone+'</td><td>-</td></tr>'+db.users.map(u=>'<tr><td>'+u.name+'</td><td>'+u.email+'</td><td><span class="contact-type '+u.type+'">'+(u.type==='fermier'?'Fermier':'Revendeur')+'</span></td><td>'+u.city+'</td><td>'+u.phone+'</td><td><div class="admin-actions"><button class="btn btn-delete btn-admin-sm" onclick="adminDeleteUser('+u.id+')"><i class="fas fa-trash" aria-hidden="true"></i></button></div></td></tr>').join('');document.getElementById('admin-supplies-table').innerHTML=db.supplies.map(s=>'<tr><td><img src="'+(s.image||PRODUCTS.find(p=>p.id===s.product)?.image||'https://via.placeholder.com/50')+'" class="admin-img-preview" alt="'+s.productName+'"></td><td>'+s.productName+'</td><td>'+s.quantity+' '+getUnitShort(s.unit)+'</td><td>'+s.price.toLocaleString()+' FCFA</td><td>'+s.region+'</td><td>'+s.producer+'</td><td><span class="status-badge '+(s.available?'status-available':'status-unavailable')+'">'+(s.available?'Disponible':'Non')+'</span></td><td><div class="admin-actions"><button class="btn btn-edit btn-admin-sm" onclick="adminEditSupply('+s.id+')"><i class="fas fa-edit" aria-hidden="true"></i></button><button class="btn btn-delete btn-admin-sm" onclick="adminDeleteSupply('+s.id+')"><i class="fas fa-trash" aria-hidden="true"></i></button></div></td></tr>').join('');document.getElementById('admin-demands-table').innerHTML=db.demands.map(d=>'<tr><td><img src="'+(d.image||PRODUCTS.find(p=>p.id===d.product)?.image||'https://via.placeholder.com/50')+'" class="admin-img-preview" alt="'+d.productName+'"></td><td>'+d.productName+'</td><td>'+d.quantity+' '+getUnitShort(d.unit)+'</td><td>'+d.maxPrice.toLocaleString()+' FCFA</td><td>'+d.region+'</td><td>'+d.reseller+'</td><td><span class="status-badge '+(d.available?'status-available':'status-unavailable')+'">'+(d.available?'Disponible':'Non')+'</span></td><td><div class="admin-actions"><button class="btn btn-edit btn-admin-sm" onclick="adminEditDemand('+d.id+')"><i class="fas fa-edit" aria-hidden="true"></i></button><button class="btn btn-delete btn-admin-sm" onclick="adminDeleteDemand('+d.id+')"><i class="fas fa-trash" aria-hidden="true"></i></button></div></td></tr>').join('');}
+function adminAddUser(e){e.preventDefault();const nu={id:Date.now(),name:document.getElementById('admin-user-name').value,email:document.getElementById('admin-user-email').value,password:document.getElementById('admin-user-password').value,type:document.getElementById('admin-user-type').value,phone:document.getElementById('admin-user-phone').value,city:document.getElementById('admin-user-city').value};db.users.push(nu);saveDB();closeModal('add-user-modal');loadAdminDashboard();showAlert('✅ Utilisateur créé!','success');e.target.reset();}
+function adminDeleteUser(id){if(!confirm('Supprimer?'))return;db.users=db.users.filter(u=>u.id!==id);saveDB();loadAdminDashboard();showAlert('Supprimé!','success');}
+function adminEditSupply(id){const s=db.supplies.find(x=>x.id===id);if(!s)return;document.getElementById('admin-edit-supply-id').value=s.id;document.getElementById('admin-edit-supply-product').value=s.productName;document.getElementById('admin-edit-supply-quantity').value=s.quantity;document.getElementById('admin-edit-supply-unit').value=s.unit;document.getElementById('admin-edit-supply-price').value=s.price;document.getElementById('admin-edit-supply-region').value=s.region;openModal('admin-edit-supply-modal');}
+function adminUpdateSupply(e){e.preventDefault();const id=parseInt(document.getElementById('admin-edit-supply-id').value);const s=db.supplies.find(x=>x.id===id);if(!s)return;s.quantity=parseInt(document.getElementById('admin-edit-supply-quantity').value);s.unit=document.getElementById('admin-edit-supply-unit').value;s.price=parseInt(document.getElementById('admin-edit-supply-price').value);s.region=document.getElementById('admin-edit-supply-region').value;saveDB();closeModal('admin-edit-supply-modal');loadAdminDashboard();showAlert('✅ Modifié!','success');}
+function adminEditDemand(id){const d=db.demands.find(x=>x.id===id);if(!d)return;document.getElementById('admin-edit-demand-id').value=d.id;document.getElementById('admin-edit-demand-product').value=d.productName;document.getElementById('admin-edit-demand-quantity').value=d.quantity;document.getElementById('admin-edit-demand-unit').value=d.unit;document.getElementById('admin-edit-demand-price').value=d.maxPrice;document.getElementById('admin-edit-demand-frequency').value=d.frequency;openModal('admin-edit-demand-modal');}
+function adminUpdateDemand(e){e.preventDefault();const id=parseInt(document.getElementById('admin-edit-demand-id').value);const d=db.demands.find(x=>x.id===id);if(!d)return;d.quantity=parseInt(document.getElementById('admin-edit-demand-quantity').value);d.unit=document.getElementById('admin-edit-demand-unit').value;d.maxPrice=parseInt(document.getElementById('admin-edit-demand-price').value);d.frequency=document.getElementById('admin-edit-demand-frequency').value;saveDB();closeModal('admin-edit-demand-modal');loadAdminDashboard();showAlert('✅ Modifié!','success');}
+function adminDeleteSupply(id){if(!confirm('Supprimer?'))return;db.supplies=db.supplies.filter(s=>s.id!==id);saveDB();loadAdminDashboard();showAlert('Supprimé!','success');}
+function adminDeleteDemand(id){if(!confirm('Supprimer?'))return;db.demands=db.demands.filter(d=>d.id!==id);saveDB();loadAdminDashboard();showAlert('Supprimé!','success');}
+
+// === MODALS ===
+function openModal(id){if(id==='supply-modal'&&currentUser?.type!=='fermier'){showAlert('⚠️ Fermiers uniquement','error');return;}if(id==='demand-modal'&&currentUser?.type!=='revendeur'){showAlert('⚠️ Revendeurs uniquement','error');return;}if(id==='needs-modal')initNeedsCheckboxes();if(id==='add-contact-modal'&&!currentUser){showAlert('⚠️ Connexion requise','error');return;}if(id==='add-contact-modal'&&currentUser){const t=getAllowedContactType();document.getElementById('contact-type-hidden').value=t;document.getElementById('contact-type-group').classList.add('hidden');}if(id==='password-change-modal'&&!currentUser){showAlert('⚠️ Connexion requise','error');return;}if(['supply-modal','edit-supply-modal','admin-edit-supply-modal','demand-modal','edit-demand-modal','admin-edit-demand-modal'].includes(id))populateUnitSelects();document.getElementById(id)?.classList.add('active');}
+function closeModal(id){document.getElementById(id)?.classList.remove('active');}
+
+// === ALERTS ===
+function showAlert(msg,ty){const d=document.createElement('div');d.className='alert alert-'+ty;d.setAttribute('role','alert');d.innerHTML='<i class="fas fa-'+(ty==='success'?'check-circle':ty==='admin'?'shield-alt':ty==='warning'?'exclamation-triangle':'exclamation-circle')+'" aria-hidden="true"></i> '+msg;document.body.appendChild(d);setTimeout(()=>{d.style.opacity='0';d.style.transform='translateX(380px)';setTimeout(()=>d.remove(),300);},3000);announce(msg);}
+function announce(msg){const lr=document.getElementById('live-region');if(lr)lr.textContent=msg;}
+
+// === LAUNCH ===
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
